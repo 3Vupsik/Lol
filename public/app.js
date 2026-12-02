@@ -236,6 +236,33 @@
     }
   });
 
+  $("#run-protected").addEventListener("click", async () => {
+    const rawId = $("#protected-profile-id").value;
+    const result = $("#protected-result");
+    result.hidden = false;
+    result.textContent = "Checking the protected profile route...";
+    if (!/^[1-9][0-9]{0,5}$/.test(rawId)) {
+      result.textContent = "Enter a valid positive profile ID.";
+      return;
+    }
+    try {
+      const data = await api("/api/profile/" + encodeURIComponent(rawId));
+      const heading = document.createElement("strong");
+      heading.textContent = "ACCESS GRANTED";
+      const detail = document.createElement("p");
+      detail.textContent = "The server allowed this request because the signed-in account owns this profile or has the admin role.";
+      const pre = document.createElement("pre");
+      pre.textContent = JSON.stringify(data.profile, null, 2);
+      result.replaceChildren(heading, detail, pre);
+    } catch (error) {
+      const heading = document.createElement("strong");
+      heading.textContent = error.status === 403 ? "ACCESS DENIED — CHECK WORKED" : "REQUEST BLOCKED";
+      const detail = document.createElement("p");
+      detail.textContent = error.message;
+      result.replaceChildren(heading, detail);
+    }
+  });
+
   $("#run-scan").addEventListener("click", async () => {
     const results = $("#scan-results");
     const summary = $("#scan-summary");
