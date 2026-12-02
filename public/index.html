@@ -90,6 +90,12 @@
             <div class="lesson-meta"><span>OWASP API1:2023 concept</span><span>~ 5 MIN</span></div>
             <button class="button button-primary" id="run-idor">Run the IDOR lesson <span>↗</span></button>
             <div class="result-panel" id="idor-result" hidden></div>
+            <div class="protected-test">
+              <div class="protected-label">COMPARE WITH THE PROTECTED ROUTE</div>
+              <p>Enter a profile ID. The server should return your own profile, allow an admin, or deny access to another user's profile.</p>
+              <div class="protected-controls"><input id="protected-profile-id" type="number" min="1" max="999999" value="1" aria-label="Profile ID"><button class="button button-quiet" id="run-protected">Test access check ↗</button></div>
+              <div class="result-panel" id="protected-result" hidden></div>
+            </div>
           </article>
           <article class="lesson-card lesson-locked">
             <div class="lesson-head"><span class="lesson-icon purple-bg">02</span><span class="lesson-difficulty">BEGINNER · INPUT HANDLING</span><span class="lesson-status status-planned">NEXT MODULE</span></div>
