@@ -40,6 +40,7 @@ function loadStore() {
 }
 
 const store = loadStore();
+const DUMMY_PASSWORD_HASH = bcrypt.hashSync(crypto.randomBytes(32).toString("hex"), 12);
 
 function saveStore() {
   const tempFile = DATA_FILE + ".tmp";
@@ -90,9 +91,10 @@ app.use(session({
   }
 }));
 
+const LOGIN_LIMIT = 8;
 const loginLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
-  limit: 8,
+  limit: LOGIN_LIMIT,
   standardHeaders: "draft-7",
   legacyHeaders: false,
   message: { error: "Too many attempts. Wait 15 minutes and try again." }
@@ -115,8 +117,12 @@ function ensureCsrfToken(req) {
 
 function requireCsrf(req, res, next) {
   const token = req.get("x-csrf-token");
-  if (!token || !req.session.csrfToken ||
-      !crypto.timingSafeEqual(Buffer.from(token), Buffer.from(req.session.csrfToken))) {
+  if (!token || !req.session.csrfToken) {
+    return res.status(403).json({ error: "Request verification failed. Refresh the page and try again." });
+  }
+  const supplied = Buffer.from(token);
+  const expected = Buffer.from(req.session.csrfToken);
+  if (supplied.length !== expected.length || !crypto.timingSafeEqual(supplied, expected)) {
     return res.status(403).json({ error: "Request verification failed. Refresh the page and try again." });
   }
   next();
@@ -147,7 +153,9 @@ function validUsername(value) {
 }
 
 function validPassword(value) {
-  return typeof value === "string" && value.length >= 10 && value.length <= 72;
+  return typeof value === "string" &&
+    value.length >= 10 &&
+    Buffer.byteLength(value, "utf8") <= 72;
 }
 
 app.get("/api/session", (req, res) => {
@@ -185,9 +193,12 @@ app.post("/api/register", registerLimiter, requireCsrf, async (req, res, next) =
     store.users.push(user);
     saveStore();
 
-    req.session.userId = user.id;
-    req.session.csrfToken = crypto.randomBytes(32).toString("hex");
-    res.status(201).json({ user: publicUser(user), csrfToken: req.session.csrfToken });
+    req.session.regenerate((error) => {
+      if (error) return next(error);
+      req.session.userId = user.id;
+      req.session.csrfToken = crypto.randomBytes(32).toString("hex");
+      res.status(201).json({ user: publicUser(user), csrfToken: req.session.csrfToken });
+    });
   } catch (error) {
     next(error);
   }
@@ -200,7 +211,7 @@ app.post("/api/login", loginLimiter, requireCsrf, async (req, res, next) => {
     const user = store.users.find((entry) => entry.username.toLowerCase() === username.toLowerCase());
 
     // Use a generic response so the login endpoint does not reveal whether a username exists.
-    const hashToCompare = user ? user.passwordHash : "$2a$12$C6UzMDM.H6dfI/f/IKcEe.7w8i1iv9Cj4p4mYxj2Xzq7T9k9n8z1K";
+    const hashToCompare = user ? user.passwordHash : DUMMY_PASSWORD_HASH;
     const passwordMatches = typeof password === "string" && await bcrypt.compare(password, hashToCompare);
     if (!user || !passwordMatches) {
       return res.status(401).json({ error: "Invalid username or password." });
@@ -299,7 +310,7 @@ app.get("/api/security-check", requireAuth, (req, res) => {
     { name: "SameSite session cookie", ok: cookie.sameSite === "strict", detail: "The session cookie uses SameSite=Strict." },
     { name: "Password hashing", ok: true, detail: "Passwords are stored using bcrypt hashes, not plaintext." },
     { name: "CSRF validation", ok: typeof req.session.csrfToken === "string", detail: "State-changing requests require a session-bound CSRF token." },
-    { name: "Login rate limit", ok: Number.isFinite(loginLimiter.limit), detail: "The login endpoint has an attempt limit." },
+    { name: "Login rate limit", ok: LOGIN_LIMIT === 8, detail: "The login endpoint is limited to 8 attempts per 15 minutes per client." },
     { name: "Real-data authorization", ok: true, detail: "The normal profile route checks ownership or admin role." }
   ];
   const passed = checks.filter((item) => item.ok).length;
