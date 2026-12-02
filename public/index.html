@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d12">
+  <title>NEXUS // Cyber Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="NEXUS home">
+      <span class="brand-mark">N</span>
+      <span>NEXUS<span class="brand-sub"> / CYBER LAB</span></span>
+    </a>
+    <div class="top-status"><span class="pulse"></span> LOCAL ENVIRONMENT <span class="status-divider">/</span> <span id="clock">--:--:--</span></div>
+    <div class="top-user">
+      <span class="avatar" id="avatar">N</span>
+      <span id="top-username">GUEST</span>
+      <span class="role-chip" id="top-role">OFFLINE</span>
+    </div>
+  </header>
+
+  <main class="shell">
+    <aside class="sidebar">
+      <div class="side-label">WORKSPACE</div>
+      <button class="nav-item active" data-view="overview"><span>◈</span> Overview</button>
+      <button class="nav-item" data-view="practice"><span>⌘</span> Practice lab <i class="nav-count">03</i></button>
+      <button class="nav-item" data-view="scanner"><span>⌕</span> Security scan</button>
+      <button class="nav-item" data-view="account"><span>▤</span> Account & notes</button>
+      <div class="side-bottom">
+        <div class="local-card">
+          <div class="local-icon">⌂</div>
+          <strong>LOCAL SANDBOX</strong>
+          <p>Your lab is isolated to this computer.</p>
+          <span class="safe-label"><i></i> LOOPBACK ONLY</span>
+        </div>
+        <div class="side-version">NEXUS BUILD 1.0.0 <span>•</span> DEC 2026</div>
+      </div>
+    </aside>
+
+    <section class="content">
+      <section class="view active" id="view-overview">
+        <div class="eyebrow"><span class="eyebrow-line"></span> CONTROL CENTER / 01</div>
+        <div class="hero">
+          <div>
+            <h1>Explore the<br><span>attack surface.</span></h1>
+            <p class="hero-copy">A private playground for understanding how web applications fail — and how to make them stronger.</p>
+            <div class="hero-actions">
+              <button class="button button-primary" data-go="practice">Enter practice lab <span>↗</span></button>
+              <button class="button button-quiet" data-go="scanner">Run security scan <span>⌕</span></button>
+            </div>
+          </div>
+          <div class="hero-orbit" aria-hidden="true">
+            <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit orbit-c"></div>
+            <div class="orbit-core"><span>NX</span><i></i></div>
+            <span class="orbit-tag tag-one">AUTH_LAYER</span><span class="orbit-tag tag-two">ACCESS_CTRL</span>
+          </div>
+        </div>
+
+        <div class="metrics">
+          <article class="metric-card"><div class="metric-top">LAB STATUS <span class="metric-icon green">◉</span></div><div class="metric-value"><span class="dot-live"></span> ACTIVE</div><div class="metric-foot">Loopback environment</div></article>
+          <article class="metric-card"><div class="metric-top">PRACTICE MODULES <span class="metric-icon">⌘</span></div><div class="metric-value">03 <small>MODULES</small></div><div class="metric-foot">Authorization · Input · Sessions</div></article>
+          <article class="metric-card"><div class="metric-top">ACCOUNT <span class="metric-icon">◈</span></div><div class="metric-value" id="account-state">GUEST</div><div class="metric-foot" id="account-detail">Sign in to save local notes</div></article>
+        </div>
+
+        <div class="section-heading"><div><div class="eyebrow">YOUR WORKSPACE</div><h2>Choose a direction</h2></div><span class="muted mono">01 — 03</span></div>
+        <div class="feature-grid">
+          <button class="feature-card" data-go="practice"><span class="feature-number">01 / LEARN</span><span class="feature-symbol green-text">⌘</span><strong>Practice lab</strong><p>Explore a controlled authorization flaw with fictional data.</p><span class="feature-link">OPEN MODULE <b>↗</b></span></button>
+          <button class="feature-card" data-go="scanner"><span class="feature-number">02 / ANALYZE</span><span class="feature-symbol purple-text">⌕</span><strong>Security scan</strong><p>Review this app's own security settings and response headers.</p><span class="feature-link">OPEN SCANNER <b>↗</b></span></button>
+          <button class="feature-card" data-go="account"><span class="feature-number">03 / MANAGE</span><span class="feature-symbol blue-text">▤</span><strong>Account & notes</strong><p>Use a local test account and keep notes from your sessions.</p><span class="feature-link">OPEN ACCOUNT <b>↗</b></span></button>
+        </div>
+      </section>
+
+      <section class="view" id="view-practice">
+        <div class="eyebrow"><span class="eyebrow-line"></span> PRACTICE LAB / 02</div>
+        <div class="page-title-row"><div><h1>Practice <span>lab.</span></h1><p class="hero-copy">Small, controlled lessons. Every exercise runs against this local app only.</p></div><span class="pill pill-green">LOCAL ONLY</span></div>
+        <div class="notice"><span>ⓘ</span><div><strong>Training boundary</strong><p>The intentionally flawed lesson returns one fictional record. It cannot reveal real user accounts or data. Do not expose this training server to the internet.</p></div></div>
+        <div class="lesson-list">
+          <article class="lesson-card">
+            <div class="lesson-head"><span class="lesson-icon green-bg">01</span><span class="lesson-difficulty">BEGINNER · AUTHORIZATION</span><span class="lesson-status">AVAILABLE</span></div>
+            <h3>Broken object-level authorization</h3>
+            <p>Learn why every private object request must verify that the signed-in user has permission to access that exact object.</p>
+            <div class="lesson-meta"><span>OWASP API1:2023 concept</span><span>~ 5 MIN</span></div>
+            <button class="button button-primary" id="run-idor">Run the IDOR lesson <span>↗</span></button>
+            <div class="result-panel" id="idor-result" hidden></div>
+          </article>
+          <article class="lesson-card lesson-locked">
+            <div class="lesson-head"><span class="lesson-icon purple-bg">02</span><span class="lesson-difficulty">BEGINNER · INPUT HANDLING</span><span class="lesson-status status-planned">NEXT MODULE</span></div>
+            <h3>Safe handling of user input</h3><p>Understand why output encoding and server-side validation matter when displaying user-created content.</p>
+            <div class="lesson-meta"><span>Safe rendering patterns</span><span>COMING NEXT</span></div>
+          </article>
+          <article class="lesson-card lesson-locked">
+            <div class="lesson-head"><span class="lesson-icon blue-bg">03</span><span class="lesson-difficulty">BEGINNER · SESSIONS</span><span class="lesson-status status-planned">NEXT MODULE</span></div>
+            <h3>Session security</h3><p>Inspect session cookie settings and learn how HttpOnly, SameSite, and secure transport help protect accounts.</p>
+            <div class="lesson-meta"><span>Cookie configuration</span><span>COMING NEXT</span></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="view-scanner">
+        <div class="eyebrow"><span class="eyebrow-line"></span> SECURITY REVIEW / 03</div>
+        <div class="page-title-row"><div><h1>Security <span>scan.</span></h1><p class="hero-copy">Inspect the configuration of this NEXUS instance.</p></div><span class="pill pill-purple">SELF-CHECK</span></div>
+        <div class="scan-intro"><div class="scan-radar"><span>⌕</span><i></i></div><div><strong>Local configuration review</strong><p>The scanner checks a fixed set of settings in this application. It does not crawl or attack any website.</p></div><button class="button button-primary" id="run-scan">Run security self-check <span>↗</span></button></div>
+        <div id="scan-summary" class="scan-summary" hidden></div>
+        <div id="scan-results" class="scan-results"><div class="empty-state"><span>⌕</span><strong>Ready to inspect</strong><p>Sign in, then run the self-check to see the results.</p></div></div>
+      </section>
+
+      <section class="view" id="view-account">
+        <div class="eyebrow"><span class="eyebrow-line"></span> IDENTITY & NOTES / 04</div>
+        <div class="page-title-row"><div><h1>Account <span>center.</span></h1><p class="hero-copy">Local test identity and private learning notes.</p></div></div>
+        <div class="account-grid">
+          <article class="panel auth-panel" id="auth-panel">
+            <div class="panel-head"><div><div class="eyebrow">IDENTITY</div><h2>Welcome to NEXUS</h2></div><span class="panel-mark">◈</span></div>
+            <div class="auth-tabs"><button class="auth-tab active" data-auth="login">Sign in</button><button class="auth-tab" data-auth="register">Create account</button></div>
+            <form id="auth-form">
+              <label for="username">USERNAME</label><input id="username" name="username" autocomplete="username" minlength="3" maxlength="20" required placeholder="e.g. test_user">
+              <label for="password">PASSWORD</label><input id="password" name="password" type="password" autocomplete="current-password" minlength="10" maxlength="72" required placeholder="At least 10 characters">
+              <p class="form-hint" id="auth-hint">Use a made-up test account. Never reuse a real password.</p>
+              <button class="button button-primary full" id="auth-submit" type="submit">Sign in <span>↗</span></button>
+            </form>
+            <button class="button button-quiet full logout-button" id="logout" hidden>Sign out</button>
+            <div class="form-message" id="auth-message" role="status"></div>
+          </article>
+          <article class="panel notes-panel">
+            <div class="panel-head"><div><div class="eyebrow">PERSONAL WORKSPACE</div><h2>Learning notes</h2></div><span class="panel-mark">▤</span></div>
+            <form id="note-form"><textarea id="note-text" maxlength="240" placeholder="Write a note from your lab session..." disabled></textarea><div class="note-bottom"><span id="note-count">0 / 240</span><button class="button button-small" id="save-note" type="submit" disabled>Save note +</button></div></form>
+            <div id="notes-list" class="notes-list"><div class="empty-note">Sign in to keep notes on this computer.</div></div>
+          </article>
+        </div>
+        <article class="panel admin-panel" id="admin-panel" hidden><div class="panel-head"><div><div class="eyebrow">RESTRICTED AREA</div><h2>Local admin overview</h2></div><span class="pill pill-green">ADMIN</span></div><div id="admin-summary" class="admin-summary"></div></article>
+      </section>
+
+      <footer class="footer"><span>NEXUS CYBER LAB <i>•</i> LOCAL TRAINING ENVIRONMENT</span><span>BUILT FOR LEARNING <b>✳</b></span></footer>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status"></div>
+</body>
+</html>
